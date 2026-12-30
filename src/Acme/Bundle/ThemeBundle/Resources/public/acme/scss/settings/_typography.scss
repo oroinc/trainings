@@ -11,32 +11,7 @@ $custom-theme-fonts: (
                         )
                 ),
                 'formats': ('woff2')
-        ),
-        'main': (
-                'family': 'PTSans',
-                    'variants': (
-                    (
-                        'path': '#{$global-url}/acmetheme/acme/fonts/PTSans/PTSans-Regular',
-                        'weight': 400,
-                        'style': normal
-                    ),
-                    (
-                        'path': '#{$global-url}/acmetheme/acme/fonts/PTSans/PTSans-Bold',
-                        'weight': 700,
-                        'style': normal
-                    ),
-                    (
-                        'path': '#{$global-url}/acmetheme/acme/fonts/PTSans/PTSans-Italic',
-                        'weight': 400,
-                        'style': italic
-                    )
-                ),
-                'formats': ('woff2')
         )
 );
 
 $theme-fonts: map_merge($theme-fonts, $custom-theme-fonts);
-
-$base-font: get-font-name('main'), sans-serif;
-
-

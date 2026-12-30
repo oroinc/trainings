@@ -980,3 +980,44 @@ configuration:
                     label: 'oro_frontend.theme.default.configuration.button_styles.btn_colored_inverse_active_color.label'
                     type: css_color
 
+fonts:
+    main:
+        preload: true
+        family: 'PTSans'
+        variants:
+            - path: '/bundles/acmetheme/acme/fonts/PTSans/PTSans-Regular'
+              style: 'normal'
+              weight: '400'
+            - path: '/bundles/acmetheme/acme/fonts/PTSans/PTSans-Bold'
+              style: 'normal'
+              weight: '700'
+            - path: '/bundles/acmetheme/acme/fonts/PTSans/PTSans-Italic'
+              style: 'italic'
+              weight: '400'
+        formats:
+            - 'woff2'
+    # The fonts section is not inherited from the parent theme, so the default fonts are repeated here.
+    secondary:
+        family: 'Bitter'
+        variants:
+            - path: '/bundles/orofrontend/default/fonts/bitter/Bitter-SemiBold'
+              style: 'normal'
+              weight: '600'
+        formats:
+            - 'woff2'
+    code:
+        family: 'DM Mono'
+        variants:
+            - path: '/bundles/orofrontend/default/fonts/dm-mono/DMMono-Regular'
+              style: 'normal'
+              weight: '400'
+        formats:
+            - 'woff2'
+    only-bullets:
+        family: 'only-bullets'
+        variants:
+            - path: '/bundles/orofrontend/default/fonts/only-bullets/only-bullets-regular'
+              style: 'normal'
+              weight: 'normal'
+        formats:
+            - 'woff2'
