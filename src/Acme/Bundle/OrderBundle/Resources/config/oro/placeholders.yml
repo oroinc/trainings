@@ -14,4 +14,4 @@ placeholders:
                 payment_method:
                     order: 15 # display Payment Method on Order view page after Payment Status
                 payment_info:
-                    order: 10 # display Payment Status on Order view page after Payment Method
+                    order: 10 # display Payment Status on Order view page before Payment Method

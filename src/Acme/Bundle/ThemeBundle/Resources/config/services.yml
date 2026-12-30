@@ -3,4 +3,4 @@ services:
         parent: oro_layout.provider.image_placeholder.default.abstract
         public: false
         arguments:
-            - '/bundles/theme/acme/images/no_image.svg'
+            - '/bundles/acmetheme/acme/images/no_image.svg'

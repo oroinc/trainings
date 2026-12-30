@@ -52,6 +52,21 @@
     {% endif %}
 {% endblock breadcrumbs %}
 
+{% block navButtons %}
+    {% import '@OroUI/macros.html.twig' as UI %}
+    {{ parent() }}
+
+    <div class="btn-group">
+        {{ UI.button({
+            'path': path('oro_order_pdf_document_download', { 'id': entity.id }),
+            'iCss': 'fa-file-pdf-o',
+            'label': 'oro.order.btn.download_pdf.label'|trans,
+            'title': 'oro.order.btn.download_pdf.title'|trans,
+            'target': '_blank'
+        }) }}
+    </div>
+{% endblock navButtons %}
+
 {% block content_data %}
     {% import '@OroUI/macros.html.twig' as UI %}
 
@@ -86,43 +101,50 @@
             hidePricingTotals: not entity.subOrders.empty
         } only %}
     {% endset %}
-
-    {% set shippingInformation %}
-        {{ UI.renderProperty('oro.order.shipping_status.label'|trans, entity.shippingStatus.name|default('N/A'|trans)) }}
-        {%- if entity.shippingMethod and entity.shippingMethodType -%}
-            {{ UI.renderProperty(
-                'oro.order.shipping_method.label'|trans,
-                oro_order_shipping_method_label(entity.shippingMethod, entity.shippingMethodType, entity.organization)
-            ) }}
-        {%- endif -%}
-
-        {% if entity.shippingCost is not null %}
-            {{ UI.renderProperty('oro.order.shipping_cost.label'|trans,
-                entity.shippingCost.value|oro_format_currency({'currency': entity.shippingCost.currency})) }}
-        {% else %}
-            {{ UI.renderProperty('oro.order.shipping_cost.label'|trans, 'N/A'|trans) }}
-        {% endif %}
-    {% endset %}
-
-    {% set shippingSubBlocks = [{'data' : [shippingInformation]}] %}
-
-    {# Customization start: Display shipping tracking info as single number if only one tracking code is available #}
-    {% if entity.shippingTrackings is defined %}
-        {% if entity.shippingTrackings|length == 1 %}
-            {% set shippingTrackingInfo  %}
+    {% if entity.subOrders is empty %}
+        {% set shippingInformation %}
+            {{ UI.renderProperty('oro.order.shipping_status.label'|trans, entity.shippingStatus.name|default('N/A'|trans)) }}
+            {%- if entity.shippingMethod and entity.shippingMethodType -%}
                 {{ UI.renderProperty(
-                    'oro.order.shipping_tracking.entity_label'|trans,
-                    entity.shippingTrackings[0].method ~ ': ' ~ entity.shippingTrackings[0].number
+                    'oro.order.shipping_method.label'|trans,
+                    oro_order_shipping_method_label(entity.shippingMethod, entity.shippingMethodType, entity.organization)
                 ) }}
-            {% endset %}
-            {% set shippingSubBlocks = shippingSubBlocks|merge([{'data' : [shippingTrackingInfo]}]) %}
-        {% else %}
-            {% set shippingSubBlocks = shippingSubBlocks|merge([{'data' : [
-                oro_order_get_template_content('@OroOrder/Order/shipping_tracking.html.twig', {entity: entity})
-            ]}]) %}
+            {%- endif -%}
+    
+            {% if entity.shippingCost is not null %}
+                {{ UI.renderProperty('oro.order.shipping_cost.label'|trans,
+                    entity.shippingCost.value|oro_format_currency({'currency': entity.shippingCost.currency})) }}
+            {% else %}
+                {{ UI.renderProperty('oro.order.shipping_cost.label'|trans, 'N/A'|trans) }}
+            {% endif %}
+        {% endset %}
+    
+        {% set shippingSubBlocks = [{'data' : [shippingInformation]}] %}
+    
+        {# Customization start: Display shipping tracking info as single number if only one tracking code is available #}
+        {% if entity.shippingTrackings is defined %}
+            {% if entity.shippingTrackings|length == 1 %}
+                {% set shippingTrackingInfo %}
+                    {{ UI.renderProperty(
+                        'oro.order.shipping_tracking.entity_label'|trans,
+                        entity.shippingTrackings[0].method ~ ': ' ~ entity.shippingTrackings[0].number
+                    ) }}
+                {% endset %}
+                {% set shippingSubBlocks = shippingSubBlocks|merge([{'data' : [shippingTrackingInfo]}]) %}
+            {% else %}
+                {% set shippingSubBlocks = shippingSubBlocks|merge([{'data' : [
+                    oro_order_get_template_content('@OroOrder/Order/shipping_tracking.html.twig', {entity: entity})
+                ]}]) %}
+            {% endif %}
         {% endif %}
+        {# Customization end #}
+    
+        {% set dataBlocks = dataBlocks|merge([{
+            'title': 'oro.order.sections.shipping_information'|trans,
+            'priority': -100,
+            'subblocks': shippingSubBlocks
+        }]) %}
     {% endif %}
-    {# Customization end #}
 
     {% set dataBlocks = dataBlocks|merge([{
         'title': 'oro.order.sections.order_line_items'|trans,
@@ -137,12 +159,6 @@
             'subblocks': [{'data' : [dataGrid.renderGrid('suborders-grid', { order_id: entity.id })], spanClass: 'order-suborders'}]
         }]) %}
     {% endif %}
-
-    {% set dataBlocks = dataBlocks|merge([{
-        'title': 'oro.order.sections.shipping_information'|trans,
-        'priority': -100,
-        'subblocks': shippingSubBlocks
-    }]) %}
 
     {% set dataBlocks = dataBlocks|merge({
         'discounts': {
@@ -169,7 +185,6 @@
                 oro_order_get_template_content('@OroOrder/Order/Datagrid/subOrderPaymentTransactions.html.twig', {entity: entity})
             ]}]
         }]) %}
-
     {% endif %}
 
     {% set id = 'order-view' %}
