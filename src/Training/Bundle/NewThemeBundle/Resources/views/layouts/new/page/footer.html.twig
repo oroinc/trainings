@@ -1,4 +1,6 @@
 {% block _footer_contact_info_box_widget %}
+    {% import '@OroUI/layouts/renderIcon.html.twig' as renderIcon %}
+
      {% set attr = layout_attr_defaults(attr, {
          '~class': ' contact-info-holder page-area-container page-footer-container'
      }) %}
@@ -15,8 +17,7 @@
                     <span class="footer-text">
                         {{ 'training.theme.storefront.store_phone.label'|trans }}
                     </span>
-                    <a class="facebook" href="tell:{{ website_phone }}">
-                        {% import '@OroUI/layouts/renderIcon.html.twig' as renderIcon %}
+                    <a class="facebook" href="tel:{{ website_phone }}">
                         {{ renderIcon.icon({name: 'phone'}) }}
                         <span class="footer-text">
                             {{ website_phone }}
@@ -38,7 +39,7 @@
                     <span class="footer-text">{{ 'training.theme.storefront.store_youtube_channel.label'|trans }}</span>
                     <a class="youtube" href="{{ website_youtube_chanel }}">
                         {{ renderIcon.icon({name: 'youtube'}) }}
-                        <span class="fa-youtube"></span>
+                        <span class="footer-text">YouTube</span>
                     </a>
                 </li>
             {% endif %}

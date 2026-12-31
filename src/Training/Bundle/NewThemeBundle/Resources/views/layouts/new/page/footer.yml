@@ -17,3 +17,14 @@ layout:
             parentId: page_footer
             prepend: true
             blockType: container
+
+        - '@add':
+            id: before_footer_block
+            parentId: page_container
+            siblingId: page_footer
+            prepend: true
+            blockType: content_block
+            options:
+                alias: before-footer
+                vars:
+                    hideTitle: true

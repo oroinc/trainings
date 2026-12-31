@@ -10,3 +10,10 @@ footer-social:
                 <a href="https://www.youtube.com/channel/UClxsA8HS9KGEEsvFRn7JkvQ" target="_blank" class="footer__social-link"><img alt="Oro Youtube" class=" lazyloaded" src="/bundles/trainingnewtheme/new/images/youtube.svg"></a>
             </div>
         </div>
+
+before-footer:
+    title: Before Footer
+    content: >
+        <div class="before-footer">
+            <strong>Need help with your order?</strong> <a href="/contact-us">Contact us</a>
+        </div>
